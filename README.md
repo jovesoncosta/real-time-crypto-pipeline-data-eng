@@ -19,7 +19,17 @@ Os dados fluem em tempo real desde a fonte (API Coinbase) até o banco de dados 
 ---
 
 ## 📁 Estrutura do Projeto
-/coinbase_pipeline │ ├── 📄 docker-compose.yml # Define e configura os serviços Docker (Kafka, ZK, Postgres, Spark) ├── 🐍 producer.py # Script Python para conectar à Coinbase e produzir para o Kafka ├── ✨ processor.py # Script PySpark para ler do Kafka, processar e escrever no Postgres ├── 📊 dashboard.py # Script Python/Streamlit para visualização (Postgres -> Web) ├── 📋 requirements.txt # Dependências Python (para producer e dashboard) ├── 📖 README.md # Esta documentação └── 🙈 .gitignore # Ficheiros e pastas ignorados pelo Git
+
+<pre>
+coinbase_pipeline/
+├── .gitignore             # Ficheiros e pastas ignorados pelo Git
+├── dashboard.py           # Script Python/Streamlit para visualização (Postgres -> Web)
+├── docker-compose.yml     # Define e configura os serviços Docker (Kafka, ZK, Postgres, Spark)
+├── producer.py            # Script Python para conectar à Coinbase e produzir para o Kafka
+├── processor.py           # Script PySpark para ler do Kafka, processar e escrever no Postgres
+├── README.md              # Esta documentação
+└── requirements.txt       # Dependências Python (para producer e dashboard)
+</pre>
 
 ---
 
