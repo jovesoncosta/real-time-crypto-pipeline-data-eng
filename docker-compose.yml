@@ -1,0 +1,58 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.0.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2182:2181" 
+
+  kafka:
+    image: confluentinc/cp-kafka:7.0.1
+    depends_on:
+      - zookeeper
+    ports:
+      ###CORREÇÃO FINAL AQUI###
+      #Mapeia host:39092 para container:9092 (o listener EXTERNAL)
+      - "39092:9092" 
+      ####FIM DA CORREÇÃO###
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      #Configuração de Rede Avançada
+      KAFKA_LISTENERS: EXTERNAL://0.0.0.0:9092,INTERNAL://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: EXTERNAL://localhost:39092,INTERNAL://kafka:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: EXTERNAL:PLAINTEXT,INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      ##Fim##
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: coinbase
+    ports:
+      - "5433:5432" 
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  spark-processor:
+    #Usando a imagem Jupyter
+    image: jupyter/pyspark-notebook:spark-3.3.1 
+    depends_on:
+      - kafka
+      - postgres
+    volumes:
+      - ./processor.py:/home/jovyan/processor.py 
+          
+    #Comando chama spark-submit via start.sh
+    command: >
+      start.sh spark-submit 
+      --master local[*] 
+      --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.3.1,org.postgresql:postgresql:42.5.0 
+      /home/jovyan/processor.py 
+
+volumes:
+  pgdata:
