@@ -15,8 +15,13 @@ da API da Coinbase. O objetivo é demonstrar um fluxo de streaming de dados pont
 Esta arquitetura implementa um fluxo de streaming de dados utilizando ferramentas open-source populares, orquestradas via Docker Compose para facilidade de execução e portabilidade. 
 Os dados fluem em tempo real desde a fonte (API Coinbase) até o banco de dados agregado, prontos para análise.
 
+
+---
+
 ## 📁 Estrutura do Projeto
 /coinbase_pipeline │ ├── 📄 docker-compose.yml # Define e configura os serviços Docker (Kafka, ZK, Postgres, Spark) ├── 🐍 producer.py # Script Python para conectar à Coinbase e produzir para o Kafka ├── ✨ processor.py # Script PySpark para ler do Kafka, processar e escrever no Postgres ├── 📊 dashboard.py # Script Python/Streamlit para visualização (Postgres -> Web) ├── 📋 requirements.txt # Dependências Python (para producer e dashboard) ├── 📖 README.md # Esta documentação └── 🙈 .gitignore # Ficheiros e pastas ignorados pelo Git
+
+---
 
 
 ## 🛠️ Tecnologias Utilizadas
