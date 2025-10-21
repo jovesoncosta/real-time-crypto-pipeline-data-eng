@@ -127,4 +127,5 @@ O dashboard interativo, construído com **Streamlit**, conecta-se ao PostgreSQL 
 
 
 
-<img width="1566" height="813" alt="tabela_btc" src="https://github.com/user-attachments/assets/dd711205-772a-49b0-945a-d00ea2910e0b" />
+<img width="1610" height="853" alt="tabela_btc" src="https://github.com/user-attachments/assets/c0dad422-40ff-4e8d-a39f-1b52b7eac6ff" />
+
