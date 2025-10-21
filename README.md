@@ -115,6 +115,14 @@ O dashboard interativo, construído com **Streamlit**, conecta-se ao PostgreSQL 
         # Aceder ao URL no navegador e usar os filtros
         ```
 
+<img width="972" height="512" alt="producer" src="https://github.com/user-attachments/assets/66a565f6-b8e4-4d1b-b0e1-7e8d5db33914" />
+
+
+
+<img width="1479" height="563" alt="pyspark" src="https://github.com/user-attachments/assets/df0f652f-33ba-415e-8b29-5c8ae006f939" />
+
+
+
 <img width="1902" height="967" alt="COINBASE_DASH" src="https://github.com/user-attachments/assets/dc8257f9-c88f-4a91-a282-c7ef5a1ed74e" />
 
 
