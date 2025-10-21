@@ -13,7 +13,7 @@ services:
       - zookeeper
     ports:
       ###CORREÇÃO FINAL AQUI###
-      #Mapeia host:39092 para container:9092 (o listener EXTERNAL)
+      #Mapeia host:39092 para container:9092
       - "39092:9092" 
       ####FIM DA CORREÇÃO###
     environment:
